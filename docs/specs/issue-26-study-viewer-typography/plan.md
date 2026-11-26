@@ -25,9 +25,9 @@ The viewers render Instrument Serif centered and the editor textarea is JetBrain
 - [ ] 0.3 Spec + plan reviewed and approved. **Stop here.**
 
 ### Phase 1 — Foundations: fonts, variables, `.rt` rules
-- [ ] 1.1 Red: `MarkdownRenderer` root has `card-text`; `<ul>` has `rt`
-- [ ] 1.2 `layout.tsx`: Inter Tight weights add `700`, style `normal`/`italic` (commit: fonts)
-- [ ] 1.3 `globals.css`: `--card-font`, `--card-font-size: 16px`, `--card-line-height: 1.5`, `.card-text`; `.rt strong` weight 700 with highlighter removed; `.rt .ic` 0.88em (commit: variables and `.rt` rules)
+- [x] 1.1 ~~Red renderer test~~ moved to 2.1: it can't go green until the Phase 2 renderer change, and Phase 1 is CSS/font config that jsdom can't test (every commit stays green)
+- [x] 1.2 `layout.tsx`: Inter Tight weights add `700`, style `normal`/`italic` (commit: fonts)
+- [x] 1.3 `globals.css`: `--card-font`, `--card-font-size: 16px`, `--card-line-height: 1.5`, `.card-text`; `.rt strong` weight 700 with highlighter removed; `.rt .ic` 0.88em (commit: variables and `.rt` rules)
 
 ### Phase 2 — Renderer
 - [ ] 2.1 Red: update `MarkdownRenderer.test.tsx` (single text block left-aligned, placeholder not centered, no `0.92em`, `<ul>` has `rt`, root has `card-text`)
