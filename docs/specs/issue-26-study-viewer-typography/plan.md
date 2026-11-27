@@ -30,9 +30,11 @@ The viewers render Instrument Serif centered and the editor textarea is JetBrain
 - [x] 1.3 `globals.css`: `--card-font`, `--card-font-size: 16px`, `--card-line-height: 1.5`, `.card-text`; `.rt strong` weight 700 with highlighter removed; `.rt .ic` 0.88em (commit: variables and `.rt` rules)
 
 ### Phase 2 — Renderer
-- [ ] 2.1 Red: update `MarkdownRenderer.test.tsx` (single text block left-aligned, placeholder not centered, no `0.92em`, `<ul>` has `rt`, root has `card-text`)
-- [ ] 2.2 Green: `MarkdownRenderer.tsx` — root `card-text`, drop `center`/`textAlign`, text blocks and `<ul>` inherit the font, placeholder drops `font-display text-center` (commit)
-- [ ] 2.3 Red/green: `CodeBlock.tsx` default size becomes relative (0.85em) (commit)
+Note: `size`/`codeSize` stay as optional overrides here (inline size only when passed) so callers keep working until 3.5 retires them.
+
+- [x] 2.1 Red: update `MarkdownRenderer.test.tsx` (single text block left-aligned, placeholder not centered, no `0.92em`, `<ul>` has `rt`, root has `card-text`)
+- [x] 2.2 Green: `MarkdownRenderer.tsx` — root `card-text`, drop `center`/`textAlign`, text blocks and `<ul>` inherit the font, placeholder drops `font-display text-center` (commit)
+- [x] 2.3 Red/green: `CodeBlock.tsx` default size becomes relative (0.85em) (commit)
 
 ### Phase 3 — Textareas, viewers, editors, prop retirement
 - [ ] 3.1 Red: `CardEditor.test.tsx` expects `card-text` (not `font-mono`/px sizes) with `min-h-[6em]` and placeholder classes; add the parity test (textarea and rendered root share `card-text`)
