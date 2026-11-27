@@ -3,6 +3,16 @@ import { render } from '@testing-library/react'
 import CodeBlock from '@/components/cards/markdown/CodeBlock'
 
 describe('CodeBlock', () => {
+  it('sizes relative to the surrounding text by default, so it scales with the card text size', () => {
+    const { container } = render(<CodeBlock lang="python" body="x = 1" />)
+    expect((container.firstElementChild as HTMLElement).style.fontSize).toBe('0.85em')
+  })
+
+  it('still accepts an explicit pixel size', () => {
+    const { container } = render(<CodeBlock lang="python" body="x = 1" size={10.5} />)
+    expect((container.firstElementChild as HTMLElement).style.fontSize).toBe('10.5px')
+  })
+
   it('highlights python keywords and strings', () => {
     const { container } = render(<CodeBlock lang="python" body={'def f():\n    return "x"'} />)
     expect(container.querySelector('.hljs-keyword')).not.toBeNull()

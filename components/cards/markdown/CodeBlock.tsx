@@ -11,10 +11,11 @@ hljs.registerLanguage('typescript', typescript)
 interface Props {
   lang: string
   body: string
-  size?: number
+  /** Pixels, or any CSS length. Default scales with the surrounding card text. */
+  size?: number | string
 }
 
-export default function CodeBlock({ lang, body, size = 13 }: Props) {
+export default function CodeBlock({ lang, body, size = '0.85em' }: Props) {
   let html: string
   try {
     html = hljs.getLanguage(lang) ? hljs.highlight(body, { language: lang }).value : escapeHtml(body)
