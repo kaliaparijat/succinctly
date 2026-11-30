@@ -82,8 +82,6 @@ export default function MobileCardEditor({
                   face={questionFace}
                   placeholder="What's the question?"
                   ink="var(--card-ink)"
-                  size={19}
-                  codeSize={10.5}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'question'}
                   paddingClassName="pt-[18px] px-5 pb-[66px] landscape:pt-2 landscape:px-10"
@@ -108,8 +106,6 @@ export default function MobileCardEditor({
                   face={answerFace}
                   placeholder="Write the answer…"
                   ink="var(--card-ink)"
-                  size={19}
-                  codeSize={10.5}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'answer'}
                   paddingClassName="pt-[18px] px-5 pb-[66px] landscape:pt-2 landscape:px-10"

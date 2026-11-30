@@ -5,8 +5,6 @@ interface Props {
   name: string
   face: ReturnType<typeof useMarkdownFace>
   placeholder: string
-  size?: number
-  codeSize?: number
   ink?: string
   className?: string
   /** Extra classes for the editing textarea itself — font/size/color/placeholder tokens, which differ per breakpoint. */
@@ -40,7 +38,7 @@ interface Props {
   ariaLabel?: string
 }
 
-export default function MarkdownFace({ name, face, placeholder, size = 24, codeSize = 13, ink, className, textareaClassName = '', paddingClassName = '', onKeyDown, autoFocus = true, onBlurAway, ariaLabel }: Props) {
+export default function MarkdownFace({ name, face, placeholder, ink, className, textareaClassName = '', paddingClassName = '', onKeyDown, autoFocus = true, onBlurAway, ariaLabel }: Props) {
   const { text, editing, open, close, setText, textareaRef, onKeyDown: faceOnKeyDown } = face
 
   function handleBlur(e: React.FocusEvent<HTMLDivElement>) {
@@ -101,7 +99,7 @@ export default function MarkdownFace({ name, face, placeholder, size = 24, codeS
           }}
           className={`absolute inset-0 cursor-text overflow-y-auto ${paddingClassName}`}
         >
-          <MarkdownRenderer src={text} placeholder={placeholder} size={size} codeSize={codeSize} ink={ink} />
+          <MarkdownRenderer src={text} placeholder={placeholder} ink={ink} />
         </div>
       )}
     </div>

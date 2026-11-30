@@ -81,17 +81,8 @@ describe('MarkdownRenderer — card typography', () => {
 })
 
 describe('MarkdownRenderer — size', () => {
-  it('accepts a CSS length and sets it once on the root', () => {
-    const { container } = render(
-      <MarkdownRenderer src={'Hello\n\n- one'} placeholder="p" size="2.5vw" />
-    )
-    const root = container.firstElementChild as HTMLElement
-    // (jsdom can't parse clamp(), so a plain viewport length stands in for the viewer's fluid size.)
-    expect(root.style.fontSize).toBe('2.5vw')
-  })
-
-  it('treats a number as pixels, as before', () => {
-    const { container } = render(<MarkdownRenderer src="Hello" placeholder="p" size={25} />)
-    expect((container.firstElementChild as HTMLElement).style.fontSize).toBe('25px')
+  it('sets no inline font size: the shared card-text style owns it', () => {
+    const { container } = render(<MarkdownRenderer src={'Hello\n\n- one'} placeholder="p" />)
+    expect((container.firstElementChild as HTMLElement).style.fontSize).toBe('')
   })
 })

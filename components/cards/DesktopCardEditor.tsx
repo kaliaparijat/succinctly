@@ -79,8 +79,6 @@ export default function DesktopCardEditor({
                   face={questionFace}
                   placeholder="What's the question?"
                   ink="var(--card-ink)"
-                  size={25}
-                  codeSize={13}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'question'}
                   paddingClassName="pt-[26px] px-[44px] pb-[74px]"
@@ -105,8 +103,6 @@ export default function DesktopCardEditor({
                   face={answerFace}
                   placeholder="Write the answer…"
                   ink="var(--card-ink)"
-                  size={25}
-                  codeSize={13}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'answer'}
                   paddingClassName="pt-[26px] px-[44px] pb-[74px]"

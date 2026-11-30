@@ -5,17 +5,11 @@ import CodeBlock from '@/components/cards/markdown/CodeBlock'
 interface Props {
   src: string
   placeholder: string
-  /**
-   * Optional override of the base text size (number = pixels; string = any CSS length). Unset, the
-   * shared .card-text style owns the size. Retired once callers stop passing it (issue #26).
-   */
-  size?: number | string
-  codeSize?: number
   ink?: string
 }
 
 // Text blocks and lists inherit the root's .card-text font; code is sized relative to it (CodeBlock).
-function Block({ block, codeSize }: { block: MarkdownBlock; codeSize?: number }) {
+function Block({ block }: { block: MarkdownBlock }) {
   if (block.type === 'text') {
     return <div className="rt" dangerouslySetInnerHTML={{ __html: renderInline(block.text) }} />
   }
@@ -32,7 +26,7 @@ function Block({ block, codeSize }: { block: MarkdownBlock; codeSize?: number })
   }
 
   if (block.type === 'code') {
-    return <CodeBlock lang={block.lang} body={block.body} size={codeSize} />
+    return <CodeBlock lang={block.lang} body={block.body} />
   }
 
   if (block.type === 'list') {
@@ -62,22 +56,21 @@ function Block({ block, codeSize }: { block: MarkdownBlock; codeSize?: number })
   return null
 }
 
-export default function MarkdownRenderer({ src, placeholder, size, codeSize, ink = 'var(--card-ink)' }: Props) {
+export default function MarkdownRenderer({ src, placeholder, ink = 'var(--card-ink)' }: Props) {
   const blocks = parseMarkdown(src)
-  const fontSize = typeof size === 'number' ? `${size}px` : size
 
   if (!blocks.length) {
     return (
-      <div className="card-text" style={{ fontSize, color: ink, opacity: 0.3 }}>
+      <div className="card-text" style={{ color: ink, opacity: 0.3 }}>
         {placeholder}
       </div>
     )
   }
 
   return (
-    <div className="card-text flex flex-col" style={{ fontSize, gap: '0.55em', color: ink }}>
+    <div className="card-text flex flex-col" style={{ gap: '0.55em', color: ink }}>
       {blocks.map((block, i) => (
-        <Block key={i} block={block} codeSize={codeSize} />
+        <Block key={i} block={block} />
       ))}
     </div>
   )
