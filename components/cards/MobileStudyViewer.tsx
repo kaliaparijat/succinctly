@@ -245,19 +245,13 @@ function CardFace({
             onKeyDown={onEditKeyDown}
             onBlurAway={onBlurAway}
             paddingClassName="pt-[18px] px-5 pb-[66px] landscape:pt-[6px] landscape:px-10 landscape:pb-11"
-            textareaClassName="font-mono text-[12.5px] leading-[1.65] text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
+            textareaClassName="card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
           />
         ) : (
-          /* Scroller owns the design's padding (bottom clears the toggle/hint); the text block below
-             centers itself with my-auto: centered when short, top-aligned and scrollable when long. */
-          <div className="absolute inset-0 overflow-y-auto flex flex-col pt-[18px] px-5 pb-[66px] landscape:pt-[6px] landscape:px-10 landscape:pb-11">
-            <div
-              className="font-display text-center w-full my-auto text-[27px] landscape:text-[24px]"
-              style={{ color: ink, lineHeight: 1.28, letterSpacing: '-0.3px', textWrap: 'pretty', minHeight: '1em' }}
-            >
-              {/* size="inherit": the text container above owns the responsive font size (including mobile landscape) */}
-              <MarkdownRenderer src={text} placeholder={placeholder} size="inherit" codeSize={10.5} ink={ink} />
-            </div>
+          /* Scroller owns the design's padding (bottom clears the toggle/hint); text is top-aligned
+             and scrolls when long. */
+          <div className="absolute inset-0 overflow-y-auto pt-[18px] px-5 pb-[66px] landscape:pt-[6px] landscape:px-10 landscape:pb-11">
+            <MarkdownRenderer src={text} placeholder={placeholder} ink={ink} />
           </div>
         )}
 

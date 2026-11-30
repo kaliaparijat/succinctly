@@ -218,19 +218,13 @@ function CardFace({
             onKeyDown={onEditKeyDown}
             onBlurAway={onBlurAway}
             paddingClassName="pt-[26px] px-[44px] pb-[74px]"
-            textareaClassName="font-mono text-[14px] leading-[1.65] text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
+            textareaClassName="card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
           />
         ) : (
-          /* Scroller owns the design's padding (bottom clears the toggle/hint); the text block below
-             centers itself with my-auto: centered when short, top-aligned and scrollable when long. */
-          <div className="absolute inset-0 overflow-y-auto flex flex-col pt-[26px] px-[44px] pb-[74px]">
-            <div
-              className="font-display text-center leading-snug w-full my-auto"
-              style={{ color: ink, fontSize: 'clamp(20px, 3vw, 40px)', letterSpacing: '-0.5px', minHeight: '1em' }}
-            >
-              {/* size="inherit": the text container above owns the fluid font size */}
-              <MarkdownRenderer src={text} placeholder={placeholder} size="inherit" codeSize={13} ink={ink} />
-            </div>
+          /* Scroller owns the design's padding (bottom clears the toggle/hint); text is top-aligned
+             and scrolls when long. */
+          <div className="absolute inset-0 overflow-y-auto pt-[26px] px-[44px] pb-[74px]">
+            <MarkdownRenderer src={text} placeholder={placeholder} ink={ink} />
           </div>
         )}
 
