@@ -44,10 +44,10 @@ Note: `size`/`codeSize` stay as optional overrides here (inline size only when p
 - [x] 3.5 Retire `size`/`codeSize` from `MarkdownRenderer`, `MarkdownFace` and the callers; update tests (own commit, revertable)
 
 ### Phase 4 — Browser verification and tuning
-- [ ] 4.1 Chrome DevTools at 390×844 and 1280×800 on the QA deck: short card, long answer with list/bold/inline code/code block, a KaTeX card
-- [ ] 4.2 Desktop 15 vs 16px (override the variable in a media query only if needed); KaTeX check; view↔edit text shift check
+- [x] 4.1 Chrome DevTools at 390×844 and 1280×800 on the QA deck: short card, long answer with list/bold/inline code/code block, a KaTeX card
+- [x] 4.2 Desktop 15 vs 16px (override the variable in a media query only if needed); KaTeX check; view↔edit text shift check
 - [ ] 4.3 Real phone via the Vercel preview: no iOS zoom on textarea focus
-- [ ] 4.4 Record results in the spec's Verification Notes; tick the acceptance criteria
+- [x] 4.4 Record results in the spec's Verification Notes; tick the acceptance criteria
 
 ## Risks and known divergence
 - Multi-block spacing: the renderer separates blocks with a `0.55em` gap while raw Markdown shows a blank line (about 1.5em), so multi-paragraph cards shift slightly between edit and render. Revisit in Phase 4.
@@ -55,4 +55,4 @@ Note: `size`/`codeSize` stay as optional overrides here (inline size only when p
 - Confirm `[field-sizing:content]` plus `min-h-[6em]` still behaves with the new line height.
 
 ## Verification
-Per phase: `npm run test` (touched files first), `npm run lint`, `npm run build`. Phase 4 browser checks as above. Confirm the diff touches no `package.json`, `.claude/settings.json` or `app/actions`.
+Per phase: `npm run test` (touched files first), `npm run lint`, `npm run build`. Phase 4 browser checks as above. Confirm the diff touches no `package.json`, `.claude/settings.json` or `app/actions`. 

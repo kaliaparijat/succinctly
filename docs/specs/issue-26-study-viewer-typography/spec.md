@@ -43,17 +43,25 @@ Values live behind CSS variables (`--card-font`, `--card-font-size`, `--card-lin
 - **Layout unchanged:** padding, card size and the toolbar/header stay as in #20 and #18. Toggling view ↔ edit must not shift a single-paragraph card's text.
 
 ## Acceptance Criteria
-- [ ] Textarea and rendered face share `.card-text`; one test asserts both
-- [ ] Inter Tight 16px, line height 1.5 in the textarea and rendered face on mobile and desktop (checked at 390×844 and 1280×800)
-- [ ] Rendered text, list items and placeholder are left-aligned; no centering in `MarkdownRenderer` or the viewers
-- [ ] Rendered text is top-aligned in both viewers (no `my-auto`); a long card still scrolls inside the existing scroller
-- [ ] Bold renders at weight 700, italic is a real italic; highlighter removed
-- [ ] Bold and inline code inside list items render like in text blocks
-- [ ] Inline code and code blocks scale with the base size; `size`/`codeSize` props removed from `MarkdownRenderer`, `MarkdownFace` and callers
+- [x] Textarea and rendered face share `.card-text`; one test asserts both
+- [x] Inter Tight 16px, line height 1.5 in the textarea and rendered face on mobile and desktop (checked at 390×844 and 1280×800)
+- [x] Rendered text, list items and placeholder are left-aligned; no centering in `MarkdownRenderer` or the viewers
+- [x] Rendered text is top-aligned in both viewers (no `my-auto`); a long card still scrolls inside the existing scroller
+- [x] Bold renders at weight 700, italic is a real italic; highlighter removed
+- [x] Bold and inline code inside list items render like in text blocks
+- [x] Inline code and code blocks scale with the base size; `size`/`codeSize` props removed from `MarkdownRenderer`, `MarkdownFace` and callers
 - [ ] Mobile textarea computed font size is 16px (no iOS focus zoom; confirmed on a real phone via the Vercel preview)
-- [ ] Toggling view ↔ edit does not resize the card and does not shift a single-paragraph card's text
-- [ ] KaTeX math looks acceptable next to the new font
-- [ ] Desktop size decided (16px or 15px override) and recorded in the Verification Notes below
+- [x] Toggling view ↔ edit does not resize the card and does not shift a single-paragraph card's text
+- [x] KaTeX math looks acceptable next to the new font
+- [x] Desktop size decided (16px or 15px override) and recorded in the Verification Notes below
 
 ## Verification Notes
-(Filled in during Phase 4.)
+Run 2026-11-29 against `npm run dev`, QA deck (card 1: bold/italic, Python code block, list, KaTeX), Chrome DevTools.
+
+- **Mobile 390×844:** rendered root is Inter Tight, 16px / 24px, left-aligned, top-aligned; `strong` weight 700; italic is a real italic. No scroller overflow on the short card.
+- **Desktop 1280×800:** same 16px / 24px; list items bold at 700; KaTeX (`n(2n+1)`) sits inline next to the text acceptably.
+- **View ↔ edit:** textarea is Inter Tight 16px / 24px, left-aligned. Desktop: textarea left 333.9 vs rendered 334.0, top offset from scroller 26.0 in both. Mobile: left 31.9 vs 32.0, 18px from scroller in both. The mobile edit view sits ~13px lower on the page only because the toolbar makes the header taller.
+- **Desktop size decision:** 16px kept, no media-query override (reads well; one size everywhere).
+- **iOS zoom:** mobile textarea computed font size is 16px, so it can't trigger focus zoom; still to be confirmed on a real phone via the Vercel preview (4.3).
+- **Observation:** a code block is slightly wider than the text column (starts ~17px left of the text edge); not changed by this work.
+- Not exercised in the browser: inline code inside list items, and a long card that overflows the scroller (covered by unit tests only).
