@@ -5,22 +5,13 @@ import CodeBlock from '@/components/cards/markdown/CodeBlock'
 interface Props {
   src: string
   placeholder: string
-  /** Base text size: a number is pixels; a string is any CSS length (e.g. a fluid clamp()). */
-  size?: number | string
-  codeSize?: number
   ink?: string
 }
 
-// Everything but code is sized in em, relative to the root's font size, so `size` can be any CSS length.
-function Block({ block, codeSize }: { block: MarkdownBlock; codeSize: number }) {
+// Text blocks and lists inherit the root's .card-text font; code is sized relative to it (CodeBlock).
+function Block({ block }: { block: MarkdownBlock }) {
   if (block.type === 'text') {
-    return (
-      <div
-        className="rt font-display"
-        style={{ fontSize: '1em', lineHeight: 1.28, letterSpacing: -0.3 }}
-        dangerouslySetInnerHTML={{ __html: renderInline(block.text) }}
-      />
-    )
+    return <div className="rt" dangerouslySetInnerHTML={{ __html: renderInline(block.text) }} />
   }
 
   if (block.type === 'math') {
@@ -35,12 +26,12 @@ function Block({ block, codeSize }: { block: MarkdownBlock; codeSize: number }) 
   }
 
   if (block.type === 'code') {
-    return <CodeBlock lang={block.lang} body={block.body} size={codeSize} />
+    return <CodeBlock lang={block.lang} body={block.body} />
   }
 
   if (block.type === 'list') {
     return (
-      <ul className="font-display m-0 pl-[1.1em]" style={{ fontSize: '0.92em', lineHeight: 1.3 }}>
+      <ul className="rt m-0 pl-[1.1em]">
         {block.items.map((item, i) => (
           <li key={i} dangerouslySetInnerHTML={{ __html: renderInline(item) }} />
         ))}
@@ -65,27 +56,21 @@ function Block({ block, codeSize }: { block: MarkdownBlock; codeSize: number }) 
   return null
 }
 
-export default function MarkdownRenderer({ src, placeholder, size = 24, codeSize = 13, ink = 'var(--card-ink)' }: Props) {
+export default function MarkdownRenderer({ src, placeholder, ink = 'var(--card-ink)' }: Props) {
   const blocks = parseMarkdown(src)
-  const fontSize = typeof size === 'number' ? `${size}px` : size
 
   if (!blocks.length) {
     return (
-      <div className="font-display text-center" style={{ fontSize, color: ink, opacity: 0.3 }}>
+      <div className="card-text" style={{ color: ink, opacity: 0.3 }}>
         {placeholder}
       </div>
     )
   }
 
-  const center = blocks.length === 1 && blocks[0].type === 'text'
-
   return (
-    <div
-      className="flex flex-col"
-      style={{ fontSize, gap: '0.55em', textAlign: center ? 'center' : 'left', color: ink }}
-    >
+    <div className="card-text flex flex-col" style={{ gap: '0.55em', color: ink }}>
       {blocks.map((block, i) => (
-        <Block key={i} block={block} codeSize={codeSize} />
+        <Block key={i} block={block} />
       ))}
     </div>
   )

@@ -79,12 +79,10 @@ export default function DesktopCardEditor({
                   face={questionFace}
                   placeholder="What's the question?"
                   ink="var(--card-ink)"
-                  size={25}
-                  codeSize={13}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'question'}
                   paddingClassName="pt-[26px] px-[44px] pb-[74px]"
-                  textareaClassName="font-mono text-[14px] leading-[1.65] text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
+                  textareaClassName="card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
                 />
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
                   <QAToggle face={face} onChange={setFace} />
@@ -105,12 +103,10 @@ export default function DesktopCardEditor({
                   face={answerFace}
                   placeholder="Write the answer…"
                   ink="var(--card-ink)"
-                  size={25}
-                  codeSize={13}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'answer'}
                   paddingClassName="pt-[26px] px-[44px] pb-[74px]"
-                  textareaClassName="font-mono text-[14px] leading-[1.65] text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
+                  textareaClassName="card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
                 />
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
                   <QAToggle face={face} onChange={setFace} />

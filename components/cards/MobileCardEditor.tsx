@@ -82,12 +82,10 @@ export default function MobileCardEditor({
                   face={questionFace}
                   placeholder="What's the question?"
                   ink="var(--card-ink)"
-                  size={19}
-                  codeSize={10.5}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'question'}
                   paddingClassName="pt-[18px] px-5 pb-[66px] landscape:pt-2 landscape:px-10"
-                  textareaClassName="font-mono text-[12.5px] leading-[1.65] text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
+                  textareaClassName="card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
                 />
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
                   <QAToggle face={face} onChange={setFace} />
@@ -108,12 +106,10 @@ export default function MobileCardEditor({
                   face={answerFace}
                   placeholder="Write the answer…"
                   ink="var(--card-ink)"
-                  size={19}
-                  codeSize={10.5}
                   onKeyDown={onKeyDown}
                   autoFocus={face === 'answer'}
                   paddingClassName="pt-[18px] px-5 pb-[66px] landscape:pt-2 landscape:px-10"
-                  textareaClassName="font-mono text-[12.5px] leading-[1.65] text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
+                  textareaClassName="card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]"
                 />
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2">
                   <QAToggle face={face} onChange={setFace} />

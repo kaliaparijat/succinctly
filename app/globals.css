@@ -80,20 +80,34 @@ body {
 .hljs-meta { color: #D4BFE8; }
 
 /*
- * Rendered Markdown face content (MarkdownRenderer.tsx). Bold doesn't bump
- * font-weight — it gets a highlighter underline instead, per the design
- * handoff. The handoff hardcodes this to Butter palette's ink
- * (rgba(58,46,10,...)); generalized here with color-mix(currentColor) so it
- * reads correctly on every deck palette's ink color, not just Butter.
+ * Card text: one type style shared by the editing textarea and the rendered
+ * Markdown face (issue #26), so saving a card never changes how its text
+ * looks. A per-breakpoint size or a per-user font is a change to these
+ * variables, not to component props.
  */
-.rt strong {
-  font-weight: 400;
-  background: linear-gradient(transparent 62%, color-mix(in srgb, currentColor 16%, transparent) 62%);
+:root {
+  --card-font: var(--font-sans);
+  --card-font-size: 16px;
+  --card-line-height: 1.5;
 }
+.card-text {
+  font-family: var(--card-font);
+  font-size: var(--card-font-size);
+  line-height: var(--card-line-height);
+  letter-spacing: normal;
+  text-align: left;
+}
+
+/*
+ * Rendered Markdown face content (MarkdownRenderer.tsx). Bold is a real
+ * font-weight (Inter Tight 700, loaded in layout.tsx); inline code is sized
+ * relative to the surrounding text.
+ */
+.rt strong { font-weight: 700; }
 .rt em { font-style: italic; }
 .rt .ic {
   font-family: var(--font-mono);
-  font-size: 0.62em;
+  font-size: 0.88em;
   background: color-mix(in srgb, currentColor 12%, transparent);
   padding: 2px 6px;
   border-radius: 5px;

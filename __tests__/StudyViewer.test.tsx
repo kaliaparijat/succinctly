@@ -582,24 +582,28 @@ describe('StudyViewer — empty faces (#20)', () => {
 })
 
 describe('StudyViewer — face layout (#20)', () => {
-  // The face's text sits in a scroller that owns the design's padding (the bottom value clears the
-  // Q/A toggle / flip hint), and the text block centers itself with my-auto: centered when short,
-  // top-aligned and scrollable once it outgrows the card. jsdom can't measure layout, so the real
+  // The face's text sits in a top-aligned scroller that owns the design's padding (the bottom value
+  // clears the Q/A toggle / flip hint). Text is left-aligned in the shared card style (#26): no
+  // centering wrapper, no serif, no per-viewer font size. jsdom can't measure layout, so the real
   // behavior is covered by the live check.
-  it('desktop: 26px 44px 74px padding on the scroller, short text centered via my-auto', () => {
+  it('desktop: 26px 44px 74px padding on the scroller, top-aligned, shared card text', () => {
     mockUseIsMobile.mockReturnValue(false)
     render(<StudyViewer deck={deck} cards={oneCard} />)
     const scroller = screen.getByText('Q1').closest('.overflow-y-auto') as HTMLElement
     expect(scroller).toHaveClass('pt-[26px]', 'px-[44px]', 'pb-[74px]')
-    expect(scroller.firstElementChild).toHaveClass('my-auto')
+    expect(scroller).not.toHaveClass('flex')
+    expect(scroller.querySelector('.my-auto, .text-center, .font-display')).toBeNull()
+    expect(scroller.querySelector('.card-text')).not.toBeNull()
   })
 
-  it('mobile: 18px 20px 66px padding on the scroller, short text centered via my-auto', () => {
+  it('mobile: 18px 20px 66px padding on the scroller, top-aligned, shared card text', () => {
     mockUseIsMobile.mockReturnValue(true)
     render(<StudyViewer deck={deck} cards={oneCard} />)
     const scroller = screen.getByText('Q1').closest('.overflow-y-auto') as HTMLElement
     expect(scroller).toHaveClass('pt-[18px]', 'px-5', 'pb-[66px]')
-    expect(scroller.firstElementChild).toHaveClass('my-auto')
+    expect(scroller).not.toHaveClass('flex')
+    expect(scroller.querySelector('.my-auto, .text-center, .font-display')).toBeNull()
+    expect(scroller.querySelector('.card-text')).not.toBeNull()
   })
 })
 

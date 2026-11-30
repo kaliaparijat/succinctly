@@ -36,31 +36,53 @@ describe('MarkdownRenderer', () => {
     expect(getByText('Write the answer…')).toBeInTheDocument()
   })
 
-  it('centers a single-paragraph block', () => {
-    const { container } = render(<MarkdownRenderer src="Just one paragraph" placeholder="" />)
-    expect(container.firstChild).toHaveStyle({ textAlign: 'center' })
+  it('does not center a single paragraph or multi-block content (left-aligned by .card-text)', () => {
+    const single = render(<MarkdownRenderer src="Just one paragraph" placeholder="" />)
+    expect((single.container.firstElementChild as HTMLElement).style.textAlign).toBe('')
+    const multi = render(<MarkdownRenderer src={'Para one\n\n- a\n- b'} placeholder="" />)
+    expect((multi.container.firstElementChild as HTMLElement).style.textAlign).toBe('')
+  })
+})
+
+describe('MarkdownRenderer — card typography', () => {
+  it('puts the shared .card-text style on the root', () => {
+    const { container } = render(<MarkdownRenderer src="Hello" placeholder="p" />)
+    expect(container.firstElementChild).toHaveClass('card-text')
   })
 
-  it('left-aligns multi-block content', () => {
-    const { container } = render(<MarkdownRenderer src={'Para one\n\n- a\n- b'} placeholder="" />)
-    expect(container.firstChild).toHaveStyle({ textAlign: 'left' })
+  it('puts .card-text on the placeholder, which is neither serif nor centered', () => {
+    const { getByText } = render(<MarkdownRenderer src="" placeholder="What's the question?" />)
+    const placeholder = getByText("What's the question?")
+    expect(placeholder).toHaveClass('card-text')
+    expect(placeholder).not.toHaveClass('font-display')
+    expect(placeholder).not.toHaveClass('text-center')
+  })
+
+  it('renders text blocks and lists with .rt and the inherited font, so list items match text', () => {
+    const { container } = render(
+      <MarkdownRenderer src={'Hello **a**\n\n- one **b**'} placeholder="p" />
+    )
+    const text = container.querySelector('div.rt') as HTMLElement
+    const list = container.querySelector('ul') as HTMLElement
+    expect(list).toHaveClass('rt')
+    for (const el of [text, list]) {
+      expect(el).not.toHaveClass('font-display')
+      expect(el.style.fontSize).toBe('')
+      expect(el.style.lineHeight).toBe('')
+      expect(el.style.letterSpacing).toBe('')
+    }
+    expect(list.querySelector('strong')?.textContent).toBe('b')
+  })
+
+  it('sets no inline font size unless a size is passed', () => {
+    const { container } = render(<MarkdownRenderer src="Hello" placeholder="p" />)
+    expect((container.firstElementChild as HTMLElement).style.fontSize).toBe('')
   })
 })
 
 describe('MarkdownRenderer — size', () => {
-  it('accepts a CSS length and sets it once on the root; blocks size relative to it', () => {
-    const { container } = render(
-      <MarkdownRenderer src={'Hello\n\n- one'} placeholder="p" size="2.5vw" />
-    )
-    const root = container.firstElementChild as HTMLElement
-    // (jsdom can't parse clamp(), so a plain viewport length stands in for the viewer's fluid size.)
-    expect(root.style.fontSize).toBe('2.5vw')
-    expect((container.querySelector('.rt') as HTMLElement).style.fontSize).toBe('1em')
-    expect((container.querySelector('ul') as HTMLElement).style.fontSize).toBe('0.92em')
-  })
-
-  it('treats a number as pixels, as before', () => {
-    const { container } = render(<MarkdownRenderer src="Hello" placeholder="p" size={25} />)
-    expect((container.firstElementChild as HTMLElement).style.fontSize).toBe('25px')
+  it('sets no inline font size: the shared card-text style owns it', () => {
+    const { container } = render(<MarkdownRenderer src={'Hello\n\n- one'} placeholder="p" />)
+    expect((container.firstElementChild as HTMLElement).style.fontSize).toBe('')
   })
 })
