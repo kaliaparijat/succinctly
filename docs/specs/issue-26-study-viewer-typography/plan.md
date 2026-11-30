@@ -37,11 +37,11 @@ Note: `size`/`codeSize` stay as optional overrides here (inline size only when p
 - [x] 2.3 Red/green: `CodeBlock.tsx` default size becomes relative (0.85em) (commit)
 
 ### Phase 3 — Textareas, viewers, editors, prop retirement
-- [ ] 3.1 Red: `CardEditor.test.tsx` expects `card-text` (not `font-mono`/px sizes) with `min-h-[6em]` and placeholder classes; add the parity test (textarea and rendered root share `card-text`)
-- [ ] 3.2 Green: replace the textarea class strings at the six sites with `card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]` (commit)
-- [ ] 3.3 Red: `StudyViewer.test.tsx` expects no `my-auto`/centering and a top-aligned scroller
-- [ ] 3.4 Green: remove the `font-display text-center … my-auto` wrappers and the fluid / `text-[27px]` sizing in both viewers (commit)
-- [ ] 3.5 Retire `size`/`codeSize` from `MarkdownRenderer`, `MarkdownFace` and the callers; update tests (own commit, revertable)
+- [x] 3.1 Red: `CardEditor.test.tsx` expects `card-text` (not `font-mono`/px sizes) with `min-h-[6em]` and placeholder classes; add the parity test (textarea and rendered root share `card-text`)
+- [x] 3.2 Green: replace the textarea class strings at the six sites with `card-text text-[var(--card-ink)] caret-[var(--card-ink)] placeholder:opacity-[0.35]` (commit)
+- [x] 3.3 Red: `StudyViewer.test.tsx` expects no `my-auto`/centering and a top-aligned scroller
+- [x] 3.4 Green: remove the `font-display text-center … my-auto` wrappers and the fluid / `text-[27px]` sizing in both viewers (commit)
+- [x] 3.5 Retire `size`/`codeSize` from `MarkdownRenderer`, `MarkdownFace` and the callers; update tests (own commit, revertable)
 
 ### Phase 4 — Browser verification and tuning
 - [ ] 4.1 Chrome DevTools at 390×844 and 1280×800 on the QA deck: short card, long answer with list/bold/inline code/code block, a KaTeX card
