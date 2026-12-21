@@ -18,13 +18,15 @@ The viewer card header's right slot is 14px tall in view mode and 26/30px in edi
 ### Phase 0 — Docs and gating
 - [x] 0.1 Issue #31 filed; approach chosen (fixed slot height)
 - [x] 0.2 Spec and this plan written; branch `issue-31` from main
-- [ ] 0.3 Spec + plan reviewed and approved. **Stop here.**
+- [x] 0.3 Spec + plan reviewed and approved
 
 ### Phase 1 — Fix (desktop and mobile)
-- [ ] 1.1 Red: `StudyViewer.test.tsx` — desktop: right slot of the face header has `h-[26px]` in view mode and in edit mode
-- [ ] 1.2 Green: wrap the right slot in `<div className="flex items-center h-[26px]">` in `DesktopStudyViewer.tsx` (commit)
-- [ ] 1.3 Red: same assertion for mobile, `h-[30px]`, in view and edit mode (Done pill present in edit)
-- [ ] 1.4 Green: same wrap in `MobileStudyViewer.tsx` (commit)
+Note: one `describe.each` test covers both breakpoints, so 1.1/1.3 and 1.2/1.4 landed as a single commit (test + both fixes), green.
+
+- [x] 1.1 Red: `StudyViewer.test.tsx` — desktop: right slot of the face header has `h-[26px]` in view mode and in edit mode
+- [x] 1.2 Green: wrap the right slot in `<div className="flex items-center h-[26px]">` in `DesktopStudyViewer.tsx` (commit)
+- [x] 1.3 Red: same assertion for mobile, `h-[30px]`, in view and edit mode (Done pill present in edit)
+- [x] 1.4 Green: same wrap in `MobileStudyViewer.tsx` (commit)
 
 ### Phase 2 — Browser verification
 - [ ] 2.1 Chrome DevTools, 1280×800: measure header and body-text `getBoundingClientRect().top` before/after double-click, question and answer faces (confirm the bug first by measuring on `main` behavior, then the fix)
