@@ -29,9 +29,9 @@ Note: one `describe.each` test covers both breakpoints, so 1.1/1.3 and 1.2/1.4 l
 - [x] 1.4 Green: same wrap in `MobileStudyViewer.tsx` (commit)
 
 ### Phase 2 — Browser verification
-- [ ] 2.1 Chrome DevTools, 1280×800: measure header and body-text `getBoundingClientRect().top` before/after double-click, question and answer faces (confirm the bug first by measuring on `main` behavior, then the fix)
-- [ ] 2.2 Same at 390×844
-- [ ] 2.3 Record numbers in the spec's Verification Notes; tick acceptance criteria
+- [x] 2.1 Chrome DevTools, 1280×800: measure header and body-text `getBoundingClientRect().top` before/after double-click, question and answer faces (confirm the bug first by measuring on `main` behavior, then the fix)
+- [x] 2.2 Same at 390×844
+- [x] 2.3 Record numbers in the spec's Verification Notes; tick acceptance criteria
 
 ## Risks
 - Slot height is a literal that mirrors the toolbar `size`; if the toolbar size changes, this must too. A comment at each site notes the coupling. Not extracting a shared constant unless you want one.

@@ -35,11 +35,20 @@ Wrap the header's right slot in a container whose height equals the toolbar's bu
 - The slot height tracks the toolbar `size` prop; if the toolbar size changes, the slot changes with it.
 
 ## Acceptance Criteria
-- [ ] Desktop header slot has the same fixed height in view and edit mode (test)
-- [ ] Mobile header slot has the same fixed height in view and edit mode (test)
-- [ ] Measured in a real browser: header height equal in both modes, desktop 1280×800 and mobile 390×844, question and answer faces
-- [ ] Body (text) top offset unchanged on entering edit mode (browser check)
-- [ ] No change to toolbar, Done pill, or deck-name appearance
+- [x] Desktop header slot has the same fixed height in view and edit mode (test)
+- [x] Mobile header slot has the same fixed height in view and edit mode (test)
+- [x] Measured in a real browser: header height equal in both modes, desktop 1280×800 and mobile 390×844, question and answer faces
+- [x] Body (text) top offset unchanged on entering edit mode (browser check)
+- [x] No change to toolbar, Done pill, or deck-name appearance
 
 ## Verification Notes
-(filled in during Phase 2)
+Run 2026-12-21 against `npm run dev` on branch `issue-31`, QA deck card 1, Chrome DevTools. "Without fix" is the same page with the slot's height overridden to `auto` in the browser, which reproduces the old header. Values are CSS px; the card tilt makes the decimals.
+
+| Viewport | Face | Header height view → edit | Body top shift on entering edit, with fix | Without fix |
+|---|---|---|---|---|
+| 1280×800 | Question | 51.29 → 51.29 | 0 | 9.5 |
+| 1280×800 | Answer | 51.29 → 51.29 | 0 | 9.5 |
+| 390×844 (mobile, touch) | Question | 63.15 → 63.15 | 0 | 13.5 |
+| 390×844 (mobile, touch) | Answer | 63.15 → 63.15 | 0 | 13.5 |
+
+Not checked: the 480ms flip animation itself, landscape, and a real phone.
