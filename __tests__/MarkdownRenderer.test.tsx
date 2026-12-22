@@ -18,6 +18,13 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('.katex')).not.toBeNull()
   })
 
+  it('does not shrink display math below the card text size (#29)', () => {
+    const { container } = render(<MarkdownRenderer src="$$x^2$$" placeholder="" />)
+    const wrapper = container.querySelector('.katex-display')!.parentElement as HTMLElement
+    expect(wrapper.style.fontSize).toBe('')
+    expect(wrapper).toHaveClass('overflow-x-auto')
+  })
+
   it('renders a list as <ul><li>', () => {
     const { container } = render(<MarkdownRenderer src={'- one\n- two'} placeholder="" />)
     const items = container.querySelectorAll('li')
