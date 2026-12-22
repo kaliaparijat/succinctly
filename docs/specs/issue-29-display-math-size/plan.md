@@ -16,10 +16,10 @@ Own branch `issue-29` from merged main, own PR (`Closes #29`). Phases run back t
 - [x] 1.3 `npm run test`, `npm run lint`, `npm run build` (343 tests green; lint clean on touched files; build ok)
 
 ### Phase 2 — Live tuning and verification
-- [ ] 2.1 Chrome DevTools at 390×844 and 1280×800: a card with a `$$…$$` formula, inline math and plain text. Compare `.katex` 1.05em / 1.15em / 1.21em by overriding the rule in DevTools first
-- [ ] 2.2 Apply the chosen value in `app/globals.css` only if it differs from 1.05em (commit). Check inline math before/after
-- [ ] 2.3 Check a long formula scrolls horizontally inside the card
-- [ ] 2.4 Record the value and reasoning in the spec's Verification Notes; tick the acceptance criteria. Open the PR
+- [x] 2.1 Chrome DevTools at 390×844 and 1280×800: a card with a `$$…$$` formula, inline math and plain text. Compare `.katex` 1.05em / 1.15em / 1.21em by overriding the rule in DevTools first
+- [x] 2.2 Chosen value 1.05em = unchanged, so no `globals.css` change. Inline math checked (unchanged)
+- [x] 2.3 Check a long formula scrolls horizontally inside the card
+- [x] 2.4 Record the value and reasoning in the spec's Verification Notes; tick the acceptance criteria. Open the PR
 
 ## Risks
 - `.katex` is shared by inline and display math, so raising it also enlarges inline math. If inline looks too big at the value display needs, scope the larger size to display math (`.katex-display .katex`) instead.
