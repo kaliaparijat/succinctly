@@ -1,7 +1,7 @@
 # Plan: issue-29-display-math-size
 
 Source spec: `docs/specs/issue-29-display-math-size/spec.md` (issue #29: https://github.com/kaliaparijat/succinctly/issues/29)
-Own branch `issue-29` from merged main, own PR (`Closes #29`). Each phase is reviewed before the next starts and pushed after it completes.
+Own branch `issue-29` from merged main, own PR (`Closes #29`). Phases run back to back once the plan is approved (CLAUDE.md "Autonomy"); push and open the PR after the last one.
 
 ## Verified facts
 - Display math: `MarkdownRenderer.tsx:20-25` renders `katex.renderToString(..., { displayMode: true })` inside `<div style={{ fontSize: '0.8em' }} className="overflow-x-auto">`.
@@ -11,9 +11,9 @@ Own branch `issue-29` from merged main, own PR (`Closes #29`). Each phase is rev
 ## Phases
 
 ### Phase 1 — Wrapper size
-- [ ] 1.1 Red: in `MarkdownRenderer.test.tsx`, a display-math block's wrapper has no inline `fontSize` (and still has `overflow-x-auto`)
-- [ ] 1.2 Green: drop `style={{ fontSize: '0.8em' }}` from the display-math wrapper (commit: test and change together, tests green)
-- [ ] 1.3 `npm run test`, `npm run lint`, `npm run build`. **Stop here for review.**
+- [x] 1.1 Red: in `MarkdownRenderer.test.tsx`, a display-math block's wrapper has no inline `fontSize` (and still has `overflow-x-auto`)
+- [x] 1.2 Green: drop `style={{ fontSize: '0.8em' }}` from the display-math wrapper (commit: test and change together, tests green)
+- [x] 1.3 `npm run test`, `npm run lint`, `npm run build` (343 tests green; lint clean on touched files; build ok)
 
 ### Phase 2 — Live tuning and verification
 - [ ] 2.1 Chrome DevTools at 390×844 and 1280×800: a card with a `$$…$$` formula, inline math and plain text. Compare `.katex` 1.05em / 1.15em / 1.21em by overriding the rule in DevTools first
