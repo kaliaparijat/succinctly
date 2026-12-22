@@ -21,8 +21,8 @@ Display math sits at the card text's base size: remove the `0.8em` wrapper size 
 - No KaTeX version, font or CSS-import change; no change to `lib/markdown.ts` parsing.
 
 ## Acceptance Criteria
-- [x] Display math has no `fontSize` set on its wrapper in `MarkdownRenderer`; a test asserts it
-- [x] In the browser, display math reads at the same visual size as the text around it on mobile (390×844) and desktop (1280×800)
+- [x] Display math has no `fontSize` set on its wrapper in `MarkdownRenderer`; a test asserts it (guards the cause only; jsdom loads no CSS, so it cannot prove the rendered size)
+- [x] In the browser, display math renders at 1.05× the surrounding card text (the shared `.katex` rule), matching inline math, on mobile (390×844) and desktop (1280×800): computed 16.8px beside 16px
 - [x] Inline math still looks right at the chosen `.katex` size (before/after compared)
 - [x] A long display formula still scrolls horizontally (`overflow-x-auto`) instead of overflowing the card
 - [x] The chosen `.katex` value and the reason are recorded in the Verification Notes below
