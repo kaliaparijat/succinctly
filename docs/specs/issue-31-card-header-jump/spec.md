@@ -51,4 +51,6 @@ Run 2026-12-21 against `npm run dev` on branch `issue-31`, QA deck card 1, Chrom
 | 390×844 (mobile, touch) | Question | 63.15 → 63.15 | 0 | 13.5 |
 | 390×844 (mobile, touch) | Answer | 63.15 → 63.15 | 0 | 13.5 |
 
-Not checked: the 480ms flip animation itself, landscape, and a real phone.
+Independent browser-qa runs (2026-12-21 localhost, 2026-12-22 Vercel preview, Chromium and WebKit, desktop 1280×800 and mobile 390×844 touch): header height and body top identical before, during and after edit on every card and face measured (5 cards desktop, 4 mobile; localhost covered all 10 desktop). Per-animation-frame sampling at the moment edit starts and across the 480ms flip showed 1 unique (header height, body top) sample in every case. WebKit numbers match Chromium to 0.01px. No overflow, no console errors.
+
+Not checked: landscape, Firefox, a real iOS device (WebKit engine only), cards with a code block or list (none in the QA deck), the Bold button and toolbar/Done-pill appearance (judged not material).
