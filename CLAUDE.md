@@ -148,6 +148,20 @@ Work is reviewed one plan phase at a time:
 
 ---
 
+## Autonomy
+
+Once a plan is approved, work through all its phases without stopping between them.
+When the last phase is done: push the branch and open a PR (short body, `Closes #N`;
+verify `closingIssuesReferences`). No need to ask first.
+
+Always ask before: merging, force-pushing, deleting branches or issues, closing any
+issue other than the one the PR targets, or changing `.claude/settings.json`.
+
+Stop and ask whenever a decision is genuinely the developer's (scope, approach, a
+failing test you can't explain).
+
+---
+
 ## PR Descriptions
 Keep them short — a summary of a few bullets and a test plan, not a
 restatement of the diff. Skip sections that don't apply rather than writing
