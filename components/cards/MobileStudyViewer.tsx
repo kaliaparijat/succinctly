@@ -215,23 +215,26 @@ function CardFace({
 
       <div className="relative flex items-center justify-between shrink-0" style={{ padding: '18px 22px 14px', borderBottom: `1px solid ${ink}1c` }}>
         <span className="font-mono text-[10px] uppercase tracking-[0.8px]" style={{ color: ink, opacity: 0.5 }}>{label}</span>
-        {isEditing ? (
-          <div className="flex items-center gap-2">
-            <FormatToolbar onFmt={face.fmt} size={30} gap={0} color={ink} />
-            <button
-              type="button"
-              // Keep focus in the textarea so tapping Done saves via onDone, not via the blur it would cause.
-              onMouseDown={(e) => e.preventDefault()}
-              onClick={onDone}
-              className="font-mono text-[9.5px] uppercase tracking-[0.7px] rounded-pill px-[10px] py-[5px]"
-              style={{ background: ink, color: bg }}
-            >
-              Done
-            </button>
-          </div>
-        ) : (
-          <span className="font-sans text-[11px]" style={{ color: ink, opacity: 0.4 }}>{deckName}</span>
-        )}
+        {/* Fixed to the toolbar's button size (30) so toggling edit doesn't resize the header (#31). */}
+        <div data-testid="face-header-slot" className="flex items-center h-[30px]">
+          {isEditing ? (
+            <div className="flex items-center gap-2">
+              <FormatToolbar onFmt={face.fmt} size={30} gap={0} color={ink} />
+              <button
+                type="button"
+                // Keep focus in the textarea so tapping Done saves via onDone, not via the blur it would cause.
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={onDone}
+                className="font-mono text-[9.5px] uppercase tracking-[0.7px] rounded-pill px-[10px] py-[5px]"
+                style={{ background: ink, color: bg }}
+              >
+                Done
+              </button>
+            </div>
+          ) : (
+            <span className="font-sans text-[11px]" style={{ color: ink, opacity: 0.4 }}>{deckName}</span>
+          )}
+        </div>
       </div>
 
       <div className="flex-1 min-h-0 relative">

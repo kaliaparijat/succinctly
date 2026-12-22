@@ -714,6 +714,18 @@ describe.each([
     fireEvent.keyDown(screen.getByRole('textbox', { name: 'Question' }), { key: 'Escape' })
     expect(screen.queryByTitle('Bold ⌘B')).not.toBeInTheDocument()
   })
+
+  // #31: the header's right slot reserves the toolbar's height so view <-> edit doesn't shift the card.
+  it('reserves the toolbar height in the header slot in both view and edit mode (#31)', () => {
+    const height = mobile ? 'h-[30px]' : 'h-[26px]'
+    render(<StudyViewer deck={deck} cards={oneCard} />)
+    const viewSlots = screen.getAllByTestId('face-header-slot')
+    expect(viewSlots.length).toBeGreaterThan(0)
+    viewSlots.forEach((slot) => expect(slot).toHaveClass(height))
+    startEditing()
+    const editSlot = screen.getByTitle('Bold ⌘B').closest('[data-testid="face-header-slot"]')
+    expect(editSlot).toHaveClass(height)
+  })
 })
 
 describe('StudyViewer — mobile Done button (#20)', () => {
