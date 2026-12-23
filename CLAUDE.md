@@ -80,15 +80,33 @@ more than the one file.
 
 Ideas start as rough brainstorms in `docs/ideas/`. When one is ready to build:
 
-1. Open a GitHub issue — the durable, external record of what's being
-   proposed and why. Short, descriptive title; labeled `enhancement` or
-   `bug`; body states the problem, the approaches considered, and the
-   decision made.
-2. Create `docs/specs/issue-N-<name>.md` linking back to the issue URL,
-   following the existing issue-numbered spec pattern.
-3. Branch and commits for the work are named `issue-N`.
-4. Delete the original `docs/ideas/<name>.md` once promoted — the issue +
-   spec are the source of truth from that point on.
+1. A GitHub issue is the durable, external record of what's being proposed and
+   why. Short, descriptive title; labeled `enhancement` or `bug`. The developer
+   often opens it as a problem statement; don't edit their issue body. Whoever
+   opens it, the problem, the approaches considered and the decision made must
+   end up recorded on the issue (in the body, or in a comment you post once the
+   decision is made).
+2. Before writing code, produce a spec and then a plan from it (the spec: problem,
+   approaches considered, decision, scope, non-goals, behavior, acceptance
+   criteria; the plan: phases of red-test-then-green tasks plus the browser
+   check). Where they live depends on size:
+   - **Small bug or change** (one phase, one clear fix): post the spec and plan
+     as a single comment on the issue. No files in `docs/specs/`. Tick the plan's
+     checklist by editing that comment; put verification results in the PR
+     description.
+   - **Feature, or a bug that is multi-phase, cross-cutting or needs a real
+     design decision:** check in `docs/specs/issue-N-<name>.md` linking back to
+     the issue URL (a folder with `spec.md` and `plan.md` once it has both; see
+     "Specs & Roadmap"). If a small bug outgrows an issue comment, move the plan
+     into the repo and link it from the issue.
+3. The developer approves the plan (see "Plan approval") before code is written.
+4. Branch and commits for the work are named `issue-N`.
+5. Delete the original `docs/ideas/<name>.md` once promoted — the issue (and spec,
+   if there is one) are the source of truth from that point on.
+
+Put the "why" where a future reader will find it: in the issue and the commit
+messages, and reference the issue number in a code comment where the reason isn't
+obvious.
 
 ---
 
@@ -133,18 +151,24 @@ When reviewing any PR, always check:
   tests, a UI change and its tests), each leaving the tests green. Never squash a whole feature
   into a single commit before opening a PR.
 
-### Phase-gated review
+### Plan approval
 
-Work is reviewed one plan phase at a time:
+The spec and plan are reviewed and approved by the developer before any code is written
+(see "Idea → Issue → Spec Workflow" for where they live). After that, "Autonomy" below applies.
 
-1. The plan (`docs/specs/<name>/plan.md`) is reviewed and approved before any code is written.
-2. Approval covers **one phase**. Within it, work through the tasks without asking for permission
-   between them; stop only when something needs the user's input or a decision.
-3. When the phase is done, stop. The user reviews the code and gives feedback; address it before
-   anything else.
-4. Starting the next phase needs the user's go-ahead. Approval of one phase does not carry over to
-   the next, and neither does an earlier "continue".
-5. Push after each completed phase so the user can review it on the branch/PR.
+---
+
+## Autonomy
+
+Once a plan is approved, work through all its phases without stopping between them.
+When the last phase is done: push the branch and open a PR (short body, `Closes #N`;
+verify `closingIssuesReferences`). No need to ask first.
+
+Always ask before: merging, force-pushing, deleting branches or issues, closing any
+issue other than the one the PR targets, or changing `.claude/settings.json`.
+
+Stop and ask whenever a decision is genuinely the developer's (scope, approach, a
+failing test you can't explain).
 
 ---
 

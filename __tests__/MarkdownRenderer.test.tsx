@@ -18,6 +18,20 @@ describe('MarkdownRenderer', () => {
     expect(container.querySelector('.katex')).not.toBeNull()
   })
 
+  // #29: guards against putting the 0.8em wrapper size back. It cannot prove the rendered size
+  // (jsdom loads no CSS); the final size is verified in a browser (see the spec's Verification Notes).
+  it('does not set an inline font size on the display math wrapper (#29)', () => {
+    const { container } = render(<MarkdownRenderer src="$$x^2$$" placeholder="" />)
+    const wrapper = container.querySelector('.katex-display')!.parentElement as HTMLElement
+    expect(wrapper.style.fontSize).toBe('')
+  })
+
+  it('lets a long display formula scroll horizontally (#29)', () => {
+    const { container } = render(<MarkdownRenderer src="$$x^2$$" placeholder="" />)
+    const wrapper = container.querySelector('.katex-display')!.parentElement as HTMLElement
+    expect(wrapper).toHaveClass('overflow-x-auto')
+  })
+
   it('renders a list as <ul><li>', () => {
     const { container } = render(<MarkdownRenderer src={'- one\n- two'} placeholder="" />)
     const items = container.querySelectorAll('li')

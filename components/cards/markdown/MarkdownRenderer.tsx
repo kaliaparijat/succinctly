@@ -22,7 +22,7 @@ function Block({ block }: { block: MarkdownBlock }) {
         return block.tex
       }
     })()
-    return <div style={{ fontSize: '0.8em' }} className="overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />
+    return <div className="overflow-x-auto" dangerouslySetInnerHTML={{ __html: html }} />
   }
 
   if (block.type === 'code') {
